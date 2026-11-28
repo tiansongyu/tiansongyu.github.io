@@ -1,3 +1,4 @@
 theme: jekyll-theme-cayman
 include:
-  - arm-control/_static
+  - _static
+  - _sphinx_javascript_frameworks_compat.js
