@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从 Python 调用到关节反馈 &mdash; Dou3 机械臂控制手册</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+
+  
+    <link rel="canonical" href="https://tiansongyu.github.io/arm-control/chain.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=1663b99f"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="第一次只读观察" href="observation.html" />
+    <link rel="prev" title="Dou3 机械臂控制手册" href="index.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>Dou3 机械臂控制手册</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Dou3 机械臂控制手册
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习路径</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">从 Python 调用到关节反馈</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">先分清四个角色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">连接、租约、使能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">一次查询看懂三种入口</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="observation.html">第一次只读观察</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="observation.html#id2">怎么读反馈</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html#id3">角度、单位和时钟</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modes.html">控制模式怎样选择</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#id2">写下“我要什么运动”和“设备怎样执行”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#mit">MIT 的直观例子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#id3">确认自己的控制路由</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="motion.html">按任务选择运动接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="motion.html#id2">位姿怎么填</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motion.html#id3">时长与速度的关系</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bimanual.html">双臂、ROS 2 与运动完成条件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id1">十四个数怎么排</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id2">同一个任务有三只时钟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id3">接入 ROS 2 时如何选择</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">读懂超限、保护与故障</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html#id2">怎样取到实际阈值</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html#id3">现场案例怎么读</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Python 接口速查</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference.html#id1">双臂只读会话</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="practice.html">用假数据判断双臂是否到位</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="practice.html#id2">预期输出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice.html#id3">练习与答案</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sources.html">版本与源码索引</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#python-sdk-0-6-0">Python SDK 0.6.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#driver-0-4-0">Driver 0.4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#ros-2">ROS 2 接口及背景资料</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Dou3 机械臂控制手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">从 Python 调用到关节反馈</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="python">
+<h1>从 Python 调用到关节反馈<a class="headerlink" href="#python" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>先分清四个角色<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>一次关节运动要经历“提交目标、批准目标、执行、读取反馈”。可以把一次调用沿着这条路径追下去：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>应用控制程序  ── Python SDK ──┐
+ROS 2 / MoveIt ── 适配节点 ──┴── Driver ── 总线适配器 ── 电机
+                                   ↑                       │
+                                   └──── 关节反馈 ─────────┘
+</pre></div>
+</div>
+<p>应用描述想去哪里。SDK 建立会话并提交请求。Driver 独占总线、检查固件和限位、调度指令，并将电机读数换算成关节坐标。电机给出的实际角度，可能与刚发出的目标有差距。</p>
+<p>维护工作台还有一种 <strong>直连</strong> 方式，会自行占用适配器。控制程序需要经 Driver 运动时，先确认适配器当前归谁所有。工作台通过 Driver 连接时可以共享同一条设备连接。</p>
+</section>
+<section id="id2">
+<h2>连接、租约、使能<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>观察者用只读会话读取状态。运动程序还需要独占控制租约，以及电机已经使能的反馈。这解释了三个常见现场现象：</p>
+<ul class="simple">
+<li><p>能连上 Driver 并读到角度时，电机仍可能处于失能状态。</p></li>
+<li><p>第二个控制程序可能读得到状态，但申请租约时收到忙错误。</p></li>
+<li><p>请求一侧的角度只影响这次查询。使能和失能的硬件范围取决于 Driver 实际启用的机械臂；双臂 Driver 的生命周期操作可能影响全部 14 轴。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>一次查询看懂三种入口<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>Python 单臂客户端</strong> 适合读一侧七轴或调用该侧的运动方法。<strong>DriverSession</strong> 提供会话级请求、状态流和双臂目标。<strong>ROS 2</strong> 适合把状态交给多个节点，或把轨迹交给已有控制适配器。三者共享 Driver 的设备状态和保护策略。ROS 2 的话题、服务与动作示例见 <a class="reference internal" href="bimanual.html"><span class="doc">双臂、ROS 2 与运动完成条件</span></a> 。</p>
+<p><strong>自测：</strong> 两个 Python 程序能同时读 J1，能否据此判断它们也能同时发送轨迹？答案是否定的。状态订阅和独占控制租约是不同的权限。核对依据见 <a class="reference internal" href="sources.html#src-sdk"><span class="std std-ref">Python SDK 0.6.0</span></a> 和 <a class="reference internal" href="sources.html#src-driver"><span class="std std-ref">Driver 0.4.0</span></a> 。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="Dou3 机械臂控制手册" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="observation.html" class="btn btn-neutral float-right" title="第一次只读观察" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

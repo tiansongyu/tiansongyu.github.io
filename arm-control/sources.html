@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>版本与源码索引 &mdash; Dou3 机械臂控制手册</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+
+  
+    <link rel="canonical" href="https://tiansongyu.github.io/arm-control/sources.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=1663b99f"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="prev" title="用假数据判断双臂是否到位" href="practice.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>Dou3 机械臂控制手册</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Dou3 机械臂控制手册
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习路径</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="chain.html">从 Python 调用到关节反馈</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chain.html#id1">先分清四个角色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chain.html#id2">连接、租约、使能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chain.html#id3">一次查询看懂三种入口</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="observation.html">第一次只读观察</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="observation.html#id2">怎么读反馈</a></li>
+<li class="toctree-l2"><a class="reference internal" href="observation.html#id3">角度、单位和时钟</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modes.html">控制模式怎样选择</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#id2">写下“我要什么运动”和“设备怎样执行”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#mit">MIT 的直观例子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modes.html#id3">确认自己的控制路由</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="motion.html">按任务选择运动接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="motion.html#id2">位姿怎么填</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motion.html#id3">时长与速度的关系</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bimanual.html">双臂、ROS 2 与运动完成条件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id1">十四个数怎么排</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id2">同一个任务有三只时钟</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bimanual.html#id3">接入 ROS 2 时如何选择</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">读懂超限、保护与故障</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html#id2">怎样取到实际阈值</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html#id3">现场案例怎么读</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Python 接口速查</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference.html#id1">双臂只读会话</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="practice.html">用假数据判断双臂是否到位</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="practice.html#id2">预期输出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice.html#id3">练习与答案</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">版本与源码索引</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#python-sdk-0-6-0">Python SDK 0.6.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#driver-0-4-0">Driver 0.4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ros-2">ROS 2 接口及背景资料</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Dou3 机械臂控制手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">版本与源码索引</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>版本与源码索引<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>本手册的 Dou3 方法名、参数和模式映射依据下列检出版本整理。读者有相应项目源码时，可按路径和函数名复核；现场结果以该设备的固件能力、当前生效的限位及反馈为准。手册中的练习数据用于教学。</p>
+<section id="python-sdk-0-6-0">
+<span id="src-sdk"></span><h2>Python SDK 0.6.0<a class="headerlink" href="#python-sdk-0-6-0" title="Link to this heading"></a></h2>
+<p>版本标识 <code class="docutils literal notranslate"><span class="pre">466e1bf</span></code> ，仓库 <code class="docutils literal notranslate"><span class="pre">dou3_arm_sdk</span></code> 。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/dou3_arm_sdk/client.py</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">Dou3ArmClient</span></code> 定义单臂方法、参数、使能检查与返回类型。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/dou3_arm_sdk/session.py</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">DriverSession</span></code> 定义只读会话、控制租约、状态流、轨迹提交与取消。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/dou3_arm_sdk/readings.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">_client_values.py</span></code> 给出反馈字段、位姿表示及单位换算。</p></li>
+<li><p>项目配套说明位于 <code class="docutils literal notranslate"><span class="pre">docs/reference/python-api.md</span></code> 和 <code class="docutils literal notranslate"><span class="pre">docs/reference/protocol.md</span></code> 。</p></li>
+</ul>
+</section>
+<section id="driver-0-4-0">
+<span id="src-driver"></span><h2>Driver 0.4.0<a class="headerlink" href="#driver-0-4-0" title="Link to this heading"></a></h2>
+<p>版本标识 <code class="docutils literal notranslate"><span class="pre">6e067d6</span></code> ，仓库 <code class="docutils literal notranslate"><span class="pre">dou3_arm_driver</span></code> 。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/dou3_arm_driver/core/models.py</span></code> 定义电机控制模式；<code class="docutils literal notranslate"><span class="pre">core/operation.py</span></code> 定义产品运动意图。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core/robot/joint_motion.py</span></code> 实现关节计划与到位检查；<code class="docutils literal notranslate"><span class="pre">core/robot/commands.py</span></code> 实现笛卡尔和连续控制。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core/collision.py</span></code> 定义冲击、堵转和绝对力矩触发条件。可对照 <code class="docutils literal notranslate"><span class="pre">docs/reference/safety.md</span></code> 与 <code class="docutils literal notranslate"><span class="pre">docs/reference/firmware-profiles.md</span></code> 核查配置边界。</p></li>
+</ul>
+</section>
+<section id="ros-2">
+<span id="src-ros"></span><h2>ROS 2 接口及背景资料<a class="headerlink" href="#ros-2" title="Link to this heading"></a></h2>
+<p>Dou3 适配器代码在 SDK 仓库的 <code class="docutils literal notranslate"><span class="pre">ros2/dou3_arm_ctrl/dou3_arm_ctrl/driver_node.py</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sdk_bridge.py</span></code> ，接口说明在 <code class="docutils literal notranslate"><span class="pre">docs/guides/ros2.md</span></code> 。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ros2/ros2_documentation/blob/humble/source/Concepts/Basic/About-Actions.rst">ROS 2 Humble：Actions</a> 解释目标、反馈、结果与取消。</p></li>
+<li><p><a class="reference external" href="https://github.com/ros2/common_interfaces/blob/humble/trajectory_msgs/msg/JointTrajectory.msg">ROS 2 Humble：JointTrajectory 消息</a> 定义关节名及有时间顺序的轨迹点。</p></li>
+<li><p><a class="reference external" href="https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst">ROS REP 103</a> 定义单位和坐标系约定。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="practice.html" class="btn btn-neutral float-left" title="用假数据判断双臂是否到位" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
