@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>尺寸、安装与双编码器 &mdash; 达妙 DM-J8009P-2EC V1.1 参数手册</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fa4662ea" />
+
+  
+    <link rel="canonical" href="https://tiansongyu.github.io/dm-j8009p-2ec/mechanics.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7d86a446"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="_static/vendor/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="控制模式、通信与调参" href="control.html" />
+    <link rel="prev" title="四项电机特征值" href="motor-physics.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>DM-J8009P-2EC V1.1</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            达妙 DM-J8009P-2EC V1.1 参数手册
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ratings.html">电压、电流、转矩与转速</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ratings.html#id2">先认清型号和测量位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ratings.html#id3">产品页参数逐项读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ratings.html#v">为什么 48 V 能带来更高转速</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ratings.html#id4">用转矩和转速做量级判断</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="motor-physics.html">四项电机特征值</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id2">减速比 9∶1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id3">极对数 21</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#h">相电感 80 µH</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id4">相电阻 0.145 Ω</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="motor-physics.html#id5">用于自研驱动时，还需要什么</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">尺寸、安装与双编码器</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">结构和重量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">尺寸图逐项读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">16 位、两个、单圈磁编码器</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.html">控制模式、通信与调参</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id2">从上位机到绕组</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id3">四种工作模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.html#mit">MIT 的刚度、阻尼和前馈</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id4">梯形加减速怎样约束位置运动</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id5">力位混控的“力”怎样表示</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id6">供电、控制与调试接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id7">看懂命令与反馈字段</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id8">为什么改模式后要检查命令</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="protection.html">保护阈值与状态判读</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#id2">六项保护和一个过载状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#can">状态灯配合 CAN 反馈读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#id3">哪些数据影响真正的选型</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">算一遍，再做自测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id2">单位与轴侧换算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id3">把负载换成转矩需求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id4">自测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sources.html">来源、版本与规格边界</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id2">本文以哪一版为准</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#v1-1">V1.1 产品说明书</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#d">2D 图纸和模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id3">原理参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id4">公开资料未给出的数据</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">达妙 DM-J8009P-2EC V1.1 参数手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">尺寸、安装与双编码器</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/mechanics.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>尺寸、安装与双编码器<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>结构和重量<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>规格</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>外径</p></td>
+<td><p>98 mm</p></td>
+<td><p>壳体最大径向包络。设计关节内部空间时，另留插头、线束弯曲与装配余量。</p></td>
+</tr>
+<tr class="row-odd"><td><p>高度</p></td>
+<td><p>61.7 mm</p></td>
+<td><p>沿轴线的总高。法兰定位时，需要看两安装面所在的台阶尺寸。</p></td>
+</tr>
+<tr class="row-even"><td><p>电机重量</p></td>
+<td><p>约 950 g</p></td>
+<td><p>集成执行器的质量。机器人质量预算可用 0.95 kg 起算。动惯量还需要质心位置和质量分布。</p></td>
+</tr>
+<tr class="row-odd"><td><p>输出支承</p></td>
+<td><p>交叉滚子轴承</p></td>
+<td><p>这类结构可同时承受径向载荷、轴向载荷和倾覆力矩。型号允许值、寿命与安装刚度需单独核对。</p></td>
+</tr>
+</tbody>
+</table>
+<p>交叉滚子轴承的倾覆力矩描述法兰想被掀歪时的载荷，电机额定 20 N·m 描述绕输出轴旋转的驱动力矩。计算时要按载荷方向分别处理。 <a class="reference external" href="https://www.thk.com/us/en/products/cross_roller_ring/cross_roller_ring/">THK 交叉滚子轴承资料</a> · <a class="reference internal" href="sources.html#official-manual"><span class="std std-ref">厂商说明书第 5–6 页</span></a></p>
+</section>
+<section id="id3">
+<h2>尺寸图逐项读<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>下面的数字均按图纸单位 mm。先打开厂家原图，对照左端视图、侧视图和右端视图的引出线。<strong>图纸标注优先于按图量出来的比例</strong>。 <a class="reference external" href="https://www.mdmbot.com/uploadfile/ueditor/image/202609/178911957274f389.png">产品页尺寸图</a> · <a class="reference internal" href="sources.html#official-cad"><span class="std std-ref">厂商 2D 图纸与 STEP 模型</span></a></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>原图标注</p></th>
+<th class="head"><p>阅读方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>左端视图 <strong>6×M4 ↧4、Ø90</strong></p></td>
+<td><p>六个 M4 螺纹孔，引线给出深度 4，孔中心分布在 Ø90 圆上。网页版图可见这一组。下载图另有一条同样的 6×M4 ↧4 引线，孔组位置按图纸区分。</p></td>
+</tr>
+<tr class="row-odd"><td><p>右端视图 <strong>6×M4 ↧6、Ø90</strong></p></td>
+<td><p>右视图外圈的六个 M4 螺纹孔，分布圆 90，深度标注 6。两端的分布圆一样，深度有区别。</p></td>
+</tr>
+<tr class="row-even"><td><p>右端视图 <strong>6×M5 ↧8、Ø32</strong></p></td>
+<td><p>中心法兰上六个 M5 螺纹孔，分布圆 32，深度标注 8。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ø4 和 Ø3，+0.02 / +0.04，↧4</strong></p></td>
+<td><p>两个孔各有上下偏差和深度。实际允许直径分别为 4.02–4.04、3.02–3.04，深度均标 4。配合与角向位置按原引线及 CAD 核对。</p></td>
+</tr>
+<tr class="row-even"><td><p>侧视图 <strong>Ø98、Ø71、Ø82、Ø70、Ø52.50</strong></p></td>
+<td><p>壳体及各段外廓的直径，用于径向包络和让位。各直径对应哪个台阶，由原图的尺寸界线确定。</p></td>
+</tr>
+<tr class="row-odd"><td><p>侧视图 <strong>40</strong></p></td>
+<td><p>两条尺寸界线之间的线性距离，图上未标直径符号。</p></td>
+</tr>
+<tr class="row-even"><td><p>侧视图 <strong>1、4.70、7.70、40.80、49.50、61.70</strong></p></td>
+<td><p>轴向尺寸。最外层的 61.70 对应产品总高，其余是图中指定端面间的距离。建模时按各尺寸的起止面读取。</p></td>
+</tr>
+</tbody>
+</table>
+<p>例如 <strong>Ø90 分布圆的半径为 45 mm</strong>。加工配合件还要匹配角向基准、孔类型和螺纹有效啮合长度。螺钉实际伸入量由连接板厚度、垫片和螺钉头部形状共同决定。网页的示意图适合读标注，采购和加工用对应批次的图纸版本。</p>
+</section>
+<section id="id4">
+<h2>16 位、两个、单圈磁编码器<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>磁编码</strong>。通过磁场方向感知角度。磁体偏心、装配、公差和标定会影响读数。</p></li>
+<li><p><strong>双编码器</strong>。可以分别获得电机侧和输出侧的角度信息。电机侧信号适合估算转子位置和转速，输出侧能直接看到减速器后的角度。厂商公开资料确认输出轴单圈绝对位置，未公开内部每种模式对两路信号的融合与切换算法。</p></li>
+<li><p><strong>16 位</strong>。若用 16 位均匀表示输出一圈，理想情况下有 <span class="math notranslate nohighlight">\(2^{16}=65{,}536\)</span> 个码，角度步进约 <span class="math notranslate nohighlight">\(360^\circ/65{,}536=0.005493^\circ\)</span>。分辨率描述码间距。绝对角度误差、正反向重复定位与减速器回差需要单独测试。</p></li>
+<li><p><strong>单圈绝对</strong>。掉电后重新上电，传感器可以认出同一圈内的角度。单圈读数无法区分 30° 和 390° 所在的完整圈数。手册注明上电后的 CAN 位置输出位于 <span class="math notranslate nohighlight">\([-\pi,\pi]\)</span> rad，连续多圈累计与断电恢复策略应按设备固件验证。</p></li>
+</ul>
+<p><strong>编码器位数</strong>和<strong>CAN 位置字段的 16 位</strong>属于两个环节。后者还受通讯映射配置影响。实际定位精度也取决于机械、安装、闭环设置和校准。 <a class="reference internal" href="sources.html#official-manual"><span class="std std-ref">厂商说明书第 4–5、9 页</span></a> · <a class="reference internal" href="control.html"><span class="doc">控制模式、通信与调参</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="motor-physics.html" class="btn btn-neutral float-left" title="四项电机特征值" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="control.html" class="btn btn-neutral float-right" title="控制模式、通信与调参" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

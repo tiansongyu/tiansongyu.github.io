@@ -1,0 +1,625 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电压、电流、转矩与转速 &mdash; 达妙 DM-J8009P-2EC V1.1 参数手册</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fa4662ea" />
+
+  
+    <link rel="canonical" href="https://tiansongyu.github.io/dm-j8009p-2ec/ratings.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7d86a446"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="_static/vendor/mathjax/tex-svg.js?v=50970ec6"></script>
+      <script type="module">import mermaid from "./_static/vendor/mermaid/mermaid-module.js";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "base" : "base", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "securityLevel": "strict", "themeVariables": {"primaryColor": "#f4ead2", "primaryTextColor": "#192328", "primaryBorderColor": "#896d39", "lineColor": "#46565a", "secondaryColor": "#dbe7e6", "tertiaryColor": "#fffdf6", "fontFamily": "Jost, Microsoft YaHei, sans-serif"}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "base" : "base" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "base" : "base", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "securityLevel": "strict", "themeVariables": {"primaryColor": "#f4ead2", "primaryTextColor": "#192328", "primaryBorderColor": "#896d39", "lineColor": "#46565a", "secondaryColor": "#dbe7e6", "tertiaryColor": "#fffdf6", "fontFamily": "Jost, Microsoft YaHei, sans-serif"}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "base" : "base" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="四项电机特征值" href="motor-physics.html" />
+    <link rel="prev" title="达妙 DM-J8009P-2EC V1.1 参数手册" href="index.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>DM-J8009P-2EC V1.1</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            达妙 DM-J8009P-2EC V1.1 参数手册
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习目录</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">电压、电流、转矩与转速</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">先认清型号和测量位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">产品页参数逐项读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#v">为什么 48 V 能带来更高转速</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">用转矩和转速做量级判断</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="motor-physics.html">四项电机特征值</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id2">减速比 9∶1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id3">极对数 21</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#h">相电感 80 µH</a></li>
+<li class="toctree-l2"><a class="reference internal" href="motor-physics.html#id4">相电阻 0.145 Ω</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="motor-physics.html#id5">用于自研驱动时，还需要什么</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mechanics.html">尺寸、安装与双编码器</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mechanics.html#id2">结构和重量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mechanics.html#id3">尺寸图逐项读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mechanics.html#id4">16 位、两个、单圈磁编码器</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.html">控制模式、通信与调参</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id2">从上位机到绕组</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id3">四种工作模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.html#mit">MIT 的刚度、阻尼和前馈</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id4">梯形加减速怎样约束位置运动</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id5">力位混控的“力”怎样表示</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id6">供电、控制与调试接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html#id7">看懂命令与反馈字段</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.html#id8">为什么改模式后要检查命令</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="protection.html">保护阈值与状态判读</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#id2">六项保护和一个过载状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#can">状态灯配合 CAN 反馈读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protection.html#id3">哪些数据影响真正的选型</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">算一遍，再做自测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id2">单位与轴侧换算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id3">把负载换成转矩需求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#id4">自测</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sources.html">来源、版本与规格边界</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id2">本文以哪一版为准</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#v1-1">V1.1 产品说明书</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#d">2D 图纸和模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id3">原理参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sources.html#id4">公开资料未给出的数据</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">达妙 DM-J8009P-2EC V1.1 参数手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">电压、电流、转矩与转速</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ratings.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>电压、电流、转矩与转速<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>先认清型号和测量位置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><strong>DM-J8009P-2EC V1.1</strong> 是产品型号，<strong>使用说明书 V1.0</strong> 是这款 V1.1 产品的文档版本。用完整型号核对资料。厂家注明带 P 的这款使用交叉滚子输出轴承，未带 P 的 DM-J8009-2EC 使用薄壁深沟球轴承。其余字符的通用命名规则，以厂商文件为准。 <a class="reference external" href="https://www.mdmbot.com/index.php?c=show&amp;amp;id=137">达妙产品页</a> · <a class="reference internal" href="sources.html#official-manual"><span class="std std-ref">厂商说明书第 5 页</span></a></p>
+<p>驱动器接直流电源，再通过逆变器控制三相绕组电流。电机转子经减速器带动关节输出轴。电压看驱动器供电端，相电流看绕组，表上的关节转矩和转速按减速器输出端理解。计算时把轴侧写在量名上，避免把输出转矩、转子转速和母线电流混到一起。</p>
+<figure class="align-default" id="id5">
+<pre  class="mermaid">
+        flowchart TB
+    A[&quot;电源端 · 直流母线电压 V&quot;] --&gt; B[&quot;驱动器 · PWM 与电流控制&quot;]
+    B --&gt; C[&quot;绕组 · 相电流 A&quot;]
+    C --&gt; D[&quot;电机轴 · 转速与转矩&quot;]
+    D --&gt; E[&quot;减速器 · 9∶1&quot;]
+    E --&gt; F[&quot;输出轴 · 转速 rpm 与转矩 N·m&quot;]
+    </pre><figcaption>
+<p><span class="caption-text">从直流供电到关节输出的概念图</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2>产品页参数逐项读<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>DM-J8009P-2EC V1.1</p></th>
+<th class="head"><p>怎样理解</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>额定电压</p></td>
+<td><p>24 V，支持 24–48 V</p></td>
+<td><p>24 V 是标称额定供电，48 V 是厂家列出的另一供电工况。母线影响驱动能合成的电压和高速余量。保护阈值见<a class="reference internal" href="protection.html"><span class="doc">保护阈值与状态判读</span></a>。</p></td>
+</tr>
+<tr class="row-odd"><td><p>额定相电流</p></td>
+<td><p>20 A</p></td>
+<td><p>绕组侧额定工作电流。持续工作要结合热条件，选电源和线束还需核算母线侧电流。</p></td>
+</tr>
+<tr class="row-even"><td><p>峰值相电流</p></td>
+<td><p>40 A</p></td>
+<td><p>短时电流能力的规格值。允许持续多久、重复多频繁，需由热模型、曲线或厂商数据确定。</p></td>
+</tr>
+<tr class="row-odd"><td><p>额定转矩</p></td>
+<td><p>20 N·m</p></td>
+<td><p>用于估计长时间工作点的关节输出转矩，成立条件包括转速、散热与环境。</p></td>
+</tr>
+<tr class="row-even"><td><p>峰值转矩</p></td>
+<td><p>40 N·m</p></td>
+<td><p>用于估计短时加速或抗扰余量。持续时长、占空比与速度条件需要另查。</p></td>
+</tr>
+<tr class="row-odd"><td><p>额定转速</p></td>
+<td><p>24 V 下 100 rpm；48 V 下 200 rpm</p></td>
+<td><p>两种母线电压下列出的额定转速。100 rpm 表示关节每分钟转 100 圈，等于 10.47 rad/s。</p></td>
+</tr>
+<tr class="row-even"><td><p>空载最大转速</p></td>
+<td><p>24 V 下 168 rpm；48 V 下 335 rpm</p></td>
+<td><p>运行到空载点的速度。克服自身损耗仍需电流。实际带载时应结合扭矩–转速曲线判断可用工作点。</p></td>
+</tr>
+</tbody>
+</table>
+<p>原始规格表列了额定相电流和峰值相电流，没有细化它们是单相 RMS、基波幅值还是与控制器配置关联的电流口径。换算、铜耗和准确的扭矩常数识别都依赖这个口径。 <a class="reference external" href="https://www.mdmbot.com/uploadfile/ueditor/image/202609/178911957223813b.png">达妙规格表</a> · <a class="reference internal" href="sources.html#official-manual"><span class="std std-ref">厂商说明书第 5 页</span></a></p>
+</section>
+<section id="v">
+<h2>为什么 48 V 能带来更高转速<a class="headerlink" href="#v" title="Link to this heading"></a></h2>
+<p>绕组上的电压要同时克服电阻压降和反电动势，并留出推动电流变化的余量。转得越快，反电动势通常越高。母线更高时，可用电压余量更大，因此更容易在高速维持目标电流。电流、散热、齿轮和固件限值仍约束转矩。</p>
+<p>相电流在 PWM 驱动下与电源输入电流处在不同侧。母线功率可用 <span class="math notranslate nohighlight">\(P_mathrm{dc}=V_mathrm{dc} I_mathrm{dc}\)</span> 估算。关节机械功率按 <span class="math notranslate nohighlight">\(P_mathrm{out}=	au_mathrm{out}omega_mathrm{out}\)</span> 计算。驱动器、绕组与传动都会消耗功率，静止保持时输出机械功率为零，但绕组仍发热。 <a class="reference external" href="https://microchiptech.github.io/mcaf-doc/9.0.2/algorithms/foc/fundamentals.html">Microchip 电压方程</a> · <a class="reference external" href="https://support.maxongroup.com/hc/en-us/articles/360016161594-Motor-controllers-Input-current-versus-Motor-current-Power-Conversion">maxon 输入电流与电机电流</a></p>
+</section>
+<section id="id4">
+<h2>用转矩和转速做量级判断<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>假设 <strong>20 N·m</strong> 和 <strong>100 rpm</strong> 能在同一工况达到，机械功率约为 <span class="math notranslate nohighlight">\(20\times100\times 2\pi/60=209.4\ \mathrm{W}\)</span>。在同样的假设下，20 N·m 与 200 rpm 对应约 418.9 W。这两个功率是乘积示例，规格表没有给出完整工作点曲线。尤其不能把 <strong>40 N·m 峰值转矩</strong>直接乘上 <strong>335 rpm 空载最大转速</strong>当作峰值功率。</p>
+<p>在水平力臂 0.20 m 的末端，20 N·m 对应垂直于力臂的理想静态力 <span class="math notranslate nohighlight">\(F=\tau/r=100\ \mathrm{N}\)</span>。这只是力矩换算。连杆自重、加速惯量、减速器损耗和输出轴承载荷都要另算。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="达妙 DM-J8009P-2EC V1.1 参数手册" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="motor-physics.html" class="btn btn-neutral float-right" title="四项电机特征值" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

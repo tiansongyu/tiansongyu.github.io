@@ -4,6 +4,8 @@
 
 [从三相交流到 FOC](./learning-foc/) · 无刷电机的磁场定向控制、电流环、速度环与位置环，含可调负载的响应图。
 
+[达妙 DM-J8009P-2EC V1.1 参数手册](./dm-j8009p-2ec/) · 规格、四项电机特征值、安装尺寸、控制模式和复算练习。
+
 You can use the [editor on GitHub](https://github.com/tiansongyu/tiansongyu.github.io/edit/master/index.md) to maintain and preview the content for your website in Markdown files.
 
 Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.

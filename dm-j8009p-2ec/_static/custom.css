@@ -1,0 +1,13 @@
+.rst-content h1 { text-wrap: balance; }
+.rst-content .wy-table-responsive table :is(td, th) { white-space: normal; }
+.rst-content table.docutils td { vertical-align: top; }
+.rst-content .mermaid svg { max-width: 100%; height: auto; }
+.rst-content .math { overflow-x: auto; }
+@media (max-width: 480px) {
+  .rst-content .wy-table-responsive table :is(td, th) {
+    padding: .5rem .4rem;
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  .rst-content .wy-table-responsive table :is(td, th):first-child { min-width: 4.5em; }
+}
