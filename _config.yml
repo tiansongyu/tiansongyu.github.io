@@ -1,4 +1,7 @@
 theme: jekyll-theme-cayman
 include:
+  - _downloads
+  - _images
+  - _sources
   - _static
   - _sphinx_javascript_frameworks_compat.js

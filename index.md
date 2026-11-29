@@ -2,6 +2,8 @@
 
 [Dou3 机械臂控制手册](./arm-control/) · Python SDK、双臂运动、控制模式与反馈判读。
 
+[从三相交流到 FOC](./learning-foc/) · 无刷电机的磁场定向控制、电流环、速度环与位置环，含可调负载的响应图。
+
 You can use the [editor on GitHub](https://github.com/tiansongyu/tiansongyu.github.io/edit/master/index.md) to maintain and preview the content for your website in Markdown files.
 
 Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.

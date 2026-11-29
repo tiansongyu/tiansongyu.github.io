@@ -1,0 +1,46 @@
+<div id="field-lab" class="field-lab" hidden>
+  <p><strong>交互：让坐标跟着转子转</strong><br>理想模型：i<sub>d</sub> = 0，i<sub>q</sub> = 电流峰值 I。</p>
+  <div class="lab-controls">
+    <label for="rotor-angle">转子电角度 θ<sub>e</sub>：<output id="angle-value" for="rotor-angle">0°</output></label>
+    <input id="rotor-angle" type="range" min="0" max="360" step="1" value="0" aria-describedby="lab-help">
+    <label for="peak-current">电流峰值 I：<output id="current-value" for="peak-current">1.0 A</output></label>
+    <input id="peak-current" type="range" min="0" max="5" step="0.1" value="1" aria-describedby="lab-help">
+    <button id="lab-reset" type="button">恢复初始值</button>
+  </div>
+  <p id="lab-help" class="lab-caption">可拖动滑块，也可聚焦后按方向键调整。d 轴沿转子磁链，q 轴超前 d 轴 90°。图中一个圆周表示一个电周期。</p>
+  <svg id="field-svg" viewBox="0 0 480 360" role="img" aria-labelledby="field-title field-desc">
+    <title id="field-title">定子坐标中的电流矢量与转子坐标</title>
+    <desc id="field-desc">初始转子 d 轴向右，q 轴和电流矢量向上；电流矢量长度按电流峰值缩放。</desc>
+    <defs>
+      <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6" fill="#52616b"/></marker>
+      <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6" fill="#a24e00"/></marker>
+      <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="#17669b"/></marker>
+    </defs>
+    <circle cx="230" cy="170" r="120" fill="#fff" stroke="#cbd5df"/>
+    <g stroke="#cbd5df" stroke-width="1">
+      <line x1="65" y1="170" x2="395" y2="170"/>
+      <line x1="230" y1="315" x2="230" y2="25"/>
+    </g>
+    <g fill="#52616b" font-size="15"><text x="401" y="174">α / a</text><text x="241" y="27">β</text></g>
+    <line id="d-axis" x1="230" y1="170" x2="350" y2="170" stroke="#a24e00" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+    <line id="q-axis" x1="230" y1="170" x2="230" y2="50" stroke="#52616b" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-gray)"/>
+    <line id="current-vector" x1="230" y1="170" x2="230" y2="146" stroke="#17669b" stroke-width="4" marker-end="url(#arrow-blue)"/>
+    <circle cx="230" cy="170" r="3.5" fill="#36454f"/>
+    <text id="d-label" fill="#a24e00" font-size="17" text-anchor="middle">d</text>
+    <text id="q-label" fill="#52616b" font-size="17" text-anchor="middle">q</text>
+    <text x="230" y="348" text-anchor="middle" font-size="14" fill="#36454f">蓝色实线：电流矢量 iₛ（圆半径对应 5 A）</text>
+  </svg>
+  <div class="lab-values" role="status" aria-live="polite" aria-atomic="true">
+    <p id="lab-status">电角度 0°，电流峰值 1.0 A。</p>
+    <table class="docutils align-default">
+      <thead><tr><th scope="col">相电流</th><th scope="col">安培 / A</th><th scope="col">旋转坐标</th><th scope="col">安培 / A</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">i<sub>a</sub></th><td id="ia-value">0.000</td><th scope="row">i<sub>d</sub></th><td id="id-value">0.000</td></tr>
+        <tr><th scope="row">i<sub>b</sub></th><td id="ib-value">0.866</td><th scope="row">i<sub>q</sub></th><td id="iq-value">1.000</td></tr>
+        <tr><th scope="row">i<sub>c</sub></th><td id="ic-value">−0.866</td><th scope="row">三相和</th><td id="sum-value">0.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lab-caption">这是由公式生成的理想电流关系，未模拟电压、电流环、转子动力学和磁饱和；零电流时箭头隐藏。</p>
+</div>
+<noscript><p>交互图需要 JavaScript。下面的静态表给出了同一模型的两个角度，仍可用于阅读和计算。</p></noscript>

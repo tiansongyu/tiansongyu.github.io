@@ -1,0 +1,289 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.1 电流环、速度环与位置环 &mdash; 从三相交流到 FOC</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=cbefc3a4" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7d86a446"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/field-lab.js?v=745bd6dc"></script>
+      <script src="_static/servo-lab.js?v=31079d03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="5. 无刷电机与工业三相电机怎样对应" href="05-comparison.html" />
+    <link rel="prev" title="4. FOC 怎样控制转矩" href="04-foc.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>从三相交流到 FOC</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            从三相交流到 FOC
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-power.html">1. 电机里的交流从哪里来</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id2">把电源、驱动器、电机分开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id3">为什么“合成交流”仍然是交流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id4">“无刷直流”的直流指什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id5">停下来想一想</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-field.html">2. 三相电流怎样形成旋转磁场</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id2">时间错开，空间也错开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id3">转子怎样跟上磁场</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id4">电角度与机械角度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id5">动手拖动电角度</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-pwm.html">3. PWM 电压怎样形成平滑电流</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id1">同一台电机上可以看到不同波形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id2">电感使电流不会瞬间跳变</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id4">看一个可复算的波形例子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id5">三个频率不要混为一谈</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-foc.html">4. FOC 怎样控制转矩</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id1">根据反馈调节电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id2">换一套跟着转子的坐标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id3">电流怎样关联转矩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id4">控制器每次更新做什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#foc-current-loop">电流环为什么输出电压</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4.1 电流环、速度环与位置环</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id4">位置环把位置误差换成速度目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">速度环把转速误差换成转矩电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">电流环用电压改变电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">观察到点、制动与带载保持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">位置模式里的神经网络接在哪里</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-comparison.html">5. 无刷电机与工业三相电机怎样对应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#id2">大小与供电名称不足以区分电机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#bldc-pmsm">BLDC 与 PMSM 的命名边界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#foc">六步、正弦驱动与 FOC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#id3">回到最初的问题</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-practice.html">6. 用观察与计算检查理解</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#id2">练习一：判断电量的位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#id3">练习二：把三种频率分开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#id4">练习三：观察旋转坐标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#foc">练习四：判断是否为 FOC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#id5">练习五：FOC 停转时还有交流吗</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#i-q">练习六：扩大转矩是否总要增大 i_q</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-practice.html#id6">复算而不接硬件</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">资料、术语与模型说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id2">阅读顺序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id4">术语速查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id5">本站模型的统一约定</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">从三相交流到 FOC</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">4.1 电流环、速度环与位置环</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/04-servo-loops.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>4.1 电流环、速度环与位置环<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>给执行器一个 30° 的位置指令，驱动器要回答三个问题。离目标还差多远，需要多快地转过去？实际转速比目标慢多少，需要多大的转矩？实测电流离转矩对应的目标还有多远，需要施加多少电压？串级控制把这三个问题依次交给位置环、速度环和电流环。<a class="footnote-reference brackets" href="#servo-odrive" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>位置目标
+  ↓
+位置 P ← 输出轴角度
+  ↓ 目标转速（折算到电机轴）
+速度 PI ← 电机轴转速
+  ↓ 电流目标 i_q*
+电流 PI ← 实测 i_d、i_q
+  ↓ dq 电压指令
+逆变换 → PWM → 逆变桥
+</pre></div>
+</div>
+<p>本文以带行星减速器的单轴执行器为例。电机轴编码器用于测速，也给 FOC 提供转子电角度。输出轴编码器直接测量负载的位置。工业伺服通常把这两套编码器闭合的控制环称为“双环”，电流环仍在最里面。<a class="footnote-reference brackets" href="#servo-maxon" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p>
+<section id="id4">
+<h2>位置环把位置误差换成速度目标<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>位置环比较目标位置和输出轴实测位置。最简单的 P 控制把两者的差乘以一个增益，得到输出轴速度目标。离目标越远，速度指令越大，接近目标时自然减小，越过目标时修正速度反向。速度指令还要限幅。连续运动时可以在这个修正量上叠加轨迹本身的参考速度。<a class="footnote-reference brackets" href="#servo-odrive" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<p>假设目标是 30°，实测 20°，位置增益是 6 s⁻¹。此时输出轴速度目标为 60°/s。若输入与输出的转速比为 6∶1，方向约定一致，电机侧速度目标为 360°/s，也就是 60 rpm。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>位置误差 = 参考位置 − 输出轴位置
+输出轴速度目标 = K_p × 位置误差 + 参考速度
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>速度环把转速误差换成转矩电流<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>速度环比较电机轴的目标与实测转速。若目标为 60 rpm、实测为 20 rpm，PI 的比例项会立刻提高转矩电流目标 i_q*，让电机加速。若实测速度偏高，PI 会减小电流，必要时给出反向转矩来制动。积分项累积转速误差，提供克服恒定负载和摩擦所需的电流。稳定后，速度误差可以接近零，而积分项仍输出保持电流。<a class="footnote-reference brackets" href="#servo-odrive" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<p>例如，输出轴停在 30°，外力持续施加 1.2 N·m 的反向力矩。假设传动无损，减速比为 6∶1，电机的转矩常数为 0.12 N·m/A。它需要约 1.67 A 的 i_q 维持平衡，计算为 1.2 / (6 × 0.12)。转速为零时机械功率为零，绕组仍有电阻损耗。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>速度误差 = 电机轴目标转速 − 实测转速
+i_q* = K_p × 速度误差 + 积分
+下一轮积分 = 积分 + K_i × 速度误差 × 采样间隔
+</pre></div>
+</div>
+<p>这里的 K_p 是速度环比例增益，与上面的定位增益单位不同。若电流命令已经被限幅，并且误差还在把它推向更深的饱和，可以暂缓累积积分。</p>
+</section>
+<section id="id8">
+<h2>电流环用电压改变电流<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>收到 i_q* 后，FOC 电流环把相电流变换成 i_d 和 i_q，将两者分别与各自目标比较，再由 PI 计算 d、q 两轴电压。逆变换和 PWM 把电压指令变成逆变桥的占空比。若高速反电动势吃掉了电压余量，速度环继续提高 i_q* 也可能得不到更多转矩。电流从误差到电压的计算和具体数值见 <a class="reference internal" href="04-foc.html#foc-current-loop"><span class="std std-ref">电流环为什么输出电压</span></a>。</p>
+<p>内环通常比外环响应快。整定时先验证电流能跟随电流目标，再闭合速度环，最后闭合位置环。控制器的更新频率和闭环带宽是两个量。提高更新频率并不会消除电压限制、编码器延迟或减速器共振。位置环和速度环的实际带宽应根据台架响应来选。<a class="footnote-reference brackets" href="#servo-odrive" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#servo-maxon" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p>
+<p>位置模式从位置环接收指令，三个环都工作。速度模式从速度环接收指令，由速度环和电流环工作。电流模式直接指定 i_q*，若接口接收电机转矩目标，还需用转矩常数换算为电流。<a class="footnote-reference brackets" href="#servo-odrive" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+</section>
+<section id="id12">
+<h2>观察到点、制动与带载保持<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>先保留 30° 的目标角度，把反向负载调到 0 N·m。看电机加速、减速并停稳，再把负载调到 1.2 N·m。负载于 1.2 s 施加。观察输出轴短暂偏离目标后回到原位，电机转速再次接近零，而 i_q 保留在约 1.67 A。</p>
+<div id="servo-lab" class="servo-lab" hidden>
+  <div class="lab-controls">
+    <label for="servo-target">输出轴目标角度 <span id="servo-target-value" aria-hidden="true">30°</span></label>
+    <input id="servo-target" type="range" min="10" max="50" step="1" value="30">
+    <label for="servo-load">反向负载力矩 <span id="servo-load-value" aria-hidden="true">1.2 N·m</span></label>
+    <input id="servo-load" type="range" min="0" max="1.8" step="0.1" value="1.2">
+    <button id="servo-reset" type="button">恢复初始值</button>
+  </div>
+  <p class="servo-key"><span class="servo-target-line">目标</span><span class="servo-actual-line">响应</span><span class="servo-load-line">施加负载</span></p>
+  <div class="servo-charts">
+    <figure>
+      <figcaption>输出轴角度（°）</figcaption>
+      <canvas data-signal="position" role="img" aria-label="输出轴角度的目标与响应随时间变化"></canvas>
+    </figure>
+    <figure>
+      <figcaption>电机轴转速（rpm）</figcaption>
+      <canvas data-signal="speed" role="img" aria-label="电机轴转速的目标与响应随时间变化"></canvas>
+    </figure>
+    <figure>
+      <figcaption>转矩电流 i<sub>q</sub>（A）</figcaption>
+      <canvas data-signal="current" role="img" aria-label="电机转矩电流的目标与响应随时间变化"></canvas>
+    </figure>
+  </div>
+  <p id="servo-state" role="status"></p>
+</div>
+<noscript><p>响应图需要 JavaScript。按文中的数值，1.2 N·m 的恒定负载对应约 1.67 A 的保持电流。</p></noscript>
+<p>响应图使用教学参数。它把 6∶1 减速器当作刚性、无损传动，将负载惯量折算到电机轴。模型直接积分 q 轴电压方程和转动方程，假设 i_d = 0，包含电压、电流与速度指令限幅。齿隙、弹性、PWM 开关纹波和双轴电压耦合均未进入模型。定点实验故意使用位置阶跃，实际执行器可用限速度和加速度的轨迹生成器过渡。</p>
+</section>
+<section id="id13">
+<h2>位置模式里的神经网络接在哪里<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p>如果你要用小型网络补偿可重复的摩擦或惯性误差，可让它根据参考轨迹输出一项补偿电流 Δi_q。把它加在速度 PI 的输出端，再对合成的电流目标限幅，交给同一个 FOC 电流环。位置环继续根据输出轴误差修正，速度环继续抵消未预测到的负载。若台架数据显示误差主要出现在齿轮换向，先用两侧编码器确认空行程与弹性变形的大小，再判断可补偿范围。<a class="footnote-reference brackets" href="#servo-maxon" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p>
+<div class="admonition- admonition">
+<p class="admonition-title">自查</p>
+<p>电机已经在 30° 停住，负载从 0 突然变成 1.2 N·m。哪个量最先变化？新的稳态下，哪个控制量需要保留？</p>
+<p>理想示例中，负载突变先改变加速度。电机轴转速随即变化，速度环提高 i_q*，电流环通过电压使 i_q 上升。输出轴角度的偏差会让位置环产生恢复指令。再次停稳后，速度 PI 仍需提供约 1.67 A 的保持电流。</p>
+</div>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="servo-odrive" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id5">2</a>,<a role="doc-backlink" href="#id7">3</a>,<a role="doc-backlink" href="#id9">4</a>,<a role="doc-backlink" href="#id11">5</a>)</span>
+<p><a class="reference external" href="https://docs.odriverobotics.com/v/latest/manual/control.html">ODrive 0.6.12 · Controller</a>。</p>
+</aside>
+<aside class="footnote brackets" id="servo-maxon" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id14">3</a>)</span>
+<p><a class="reference external" href="https://www.maxongroup.us/medias/sys_master/root/8840002666526/Dual-Loop-Control.pdf?attachment=true">maxon · Dual Loop Control</a>。</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="04-foc.html" class="btn btn-neutral float-left" title="4. FOC 怎样控制转矩" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="05-comparison.html" class="btn btn-neutral float-right" title="5. 无刷电机与工业三相电机怎样对应" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

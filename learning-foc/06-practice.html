@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. 用观察与计算检查理解 &mdash; 从三相交流到 FOC</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-tokens.css?v=78dc8363" />
+      <link rel="stylesheet" type="text/css" href="_static/mabel-reader.css?v=977dfcd2" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=cbefc3a4" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7d86a446"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/field-lab.js?v=745bd6dc"></script>
+      <script src="_static/servo-lab.js?v=31079d03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="资料、术语与模型说明" href="references.html" />
+    <link rel="prev" title="5. 无刷电机与工业三相电机怎样对应" href="05-comparison.html" />
+   
+  <script defer src="_static/mabel-reader.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="mabel-skip" href="#mabel-reading">Skip to content</a>
+  <header class="mabel-bar">
+    <a class="mabel-brand" href="index.html">
+      <span class="mabel-emblem" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 4 8 2.5v14L3 18zM21 4l-8 2.5v14l8-2.5z"/></svg></span>
+      <span>从三相交流到 FOC</span>
+    </a>
+    <div class="mabel-tools">
+      
+      <button class="mabel-toggle" type="button" aria-expanded="false" aria-controls="mabel-contents"><span aria-hidden="true">☰</span> 目录</button>
+    </div>
+  </header>
+  <button class="mabel-scrim" type="button" tabindex="-1" aria-label="Close" hidden></button>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            从三相交流到 FOC
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div>
+  <div id="mabel-contents">
+    <p class="mabel-toc-title">目录</p>
+    <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">学习目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-power.html">1. 电机里的交流从哪里来</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id2">把电源、驱动器、电机分开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id3">为什么“合成交流”仍然是交流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id4">“无刷直流”的直流指什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-power.html#id5">停下来想一想</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-field.html">2. 三相电流怎样形成旋转磁场</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id2">时间错开，空间也错开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id3">转子怎样跟上磁场</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id4">电角度与机械角度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-field.html#id5">动手拖动电角度</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-pwm.html">3. PWM 电压怎样形成平滑电流</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id1">同一台电机上可以看到不同波形</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id2">电感使电流不会瞬间跳变</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id4">看一个可复算的波形例子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-pwm.html#id5">三个频率不要混为一谈</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-foc.html">4. FOC 怎样控制转矩</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id1">根据反馈调节电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id2">换一套跟着转子的坐标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id3">电流怎样关联转矩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#id4">控制器每次更新做什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-foc.html#foc-current-loop">电流环为什么输出电压</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-servo-loops.html">4.1 电流环、速度环与位置环</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-servo-loops.html#id4">位置环把位置误差换成速度目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-servo-loops.html#id6">速度环把转速误差换成转矩电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-servo-loops.html#id8">电流环用电压改变电流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-servo-loops.html#id12">观察到点、制动与带载保持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-servo-loops.html#id13">位置模式里的神经网络接在哪里</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-comparison.html">5. 无刷电机与工业三相电机怎样对应</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#id2">大小与供电名称不足以区分电机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#bldc-pmsm">BLDC 与 PMSM 的命名边界</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#foc">六步、正弦驱动与 FOC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-comparison.html#id3">回到最初的问题</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. 用观察与计算检查理解</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">练习一：判断电量的位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">练习二：把三种频率分开</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">练习三：观察旋转坐标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#foc">练习四：判断是否为 FOC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">练习五：FOC 停转时还有交流吗</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#i-q">练习六：扩大转矩是否总要增大 i_q</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">复算而不接硬件</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">资料、术语与模型说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id2">阅读顺序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id4">术语速查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#id5">本站模型的统一约定</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+  </div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">从三相交流到 FOC</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div id="mabel-reading" tabindex="-1">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">6. 用观察与计算检查理解</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/06-practice.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>6. 用观察与计算检查理解<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>练习一：判断电量的位置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>一台电机由 24 V 电池驱动。测得桥臂节点相对直流负端在 0 V 与 24 V 间切换。能否据此判断绕组相电流永远非负？</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>不能。桥臂电压、线电压、绕组相电压、绕组电流是不同的量。其他桥臂的状态影响绕组两端电位差，绕组电感还会影响电流变化。回看 <a class="reference internal" href="03-pwm.html"><span class="doc">3. PWM 电压怎样形成平滑电流</span></a> 中的电压定义。</p>
+</div>
+</section>
+<section id="id3">
+<h2>练习二：把三种频率分开<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>一台同步电机有 7 极对，以 600 rpm 旋转；驱动器的 PWM 频率设为 20 kHz。求机械转动频率、电流基波频率，以及每个电周期的平均 PWM 周期数。</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>机械频率 = 600 / 60 = 10 Hz。</p>
+<p>电流基波频率 = 7 × 10 = 70 Hz。</p>
+<p>PWM 周期数 = 20000 / 70 ≈ 285.7。这个比值不要求是整数。所有参数均为教学假设。</p>
+</div>
+</section>
+<section id="id4">
+<h2>练习三：观察旋转坐标<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>在 <a class="reference internal" href="02-field.html"><span class="doc">2. 三相电流怎样形成旋转磁场</span></a> 的交互图中，把电流峰值设为 2 A，然后将电角度依次设为 0°、90°、180°。记录三相电流和 i_d、i_q。</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>在本文坐标约定下，三相电流依次为：</p>
+<ul class="simple">
+<li><p>0°：约 (0, 1.732, −1.732) A。</p></li>
+<li><p>90°：约 (−2, 1, 1) A。</p></li>
+<li><p>180°：约 (0, −1.732, 1.732) A。</p></li>
+</ul>
+<p>三个位置的 i_d 都为 0，i_q 都为 2 A。变化的是定子坐标中的分量，旋转坐标中的目标不变。</p>
+</div>
+</section>
+<section id="foc">
+<h2>练习四：判断是否为 FOC<a class="headerlink" href="#foc" title="Link to this heading"></a></h2>
+<p>程序用定时器生成三路相差 120° 的正弦 PWM，不采样电流，也不获得转子磁场角度。这是否足以证明它实现了本学习站所讲的电流闭环 FOC？</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>不足以。它可能是一种开环正弦驱动。本学习站的 FOC 需要电流反馈、磁场方向，以及在对应坐标中的电流调节。</p>
+</div>
+</section>
+<section id="id5">
+<h2>练习五：FOC 停转时还有交流吗<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>电机在固定位置输出保持转矩，转子电角度和 i_d、i_q 的目标都不变。三相电流是否还必须是随时间变化的正弦？</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>不必须。理想稳态下，逆变换得到的三相电流可以是三个常数，它们的和为零；实际电流仍会有控制误差和 PWM 纹波。“旋转时三相电流近似正弦”有工作状态前提。</p>
+</div>
+</section>
+<section id="i-q">
+<h2>练习六：扩大转矩是否总要增大 i_q<a class="headerlink" href="#i-q" title="Link to this heading"></a></h2>
+<p>能否把“i_d = 0、转矩正比于 i_q”直接用于所有永磁电机和所有转速？</p>
+<div class="admonition- admonition">
+<p class="admonition-title">答案</p>
+<p>不能。那是表贴式永磁电机在一定假设下的简化。凸极电机、最大转矩电流比策略和弱磁工况都需要更完整的模型与约束。</p>
+</div>
+</section>
+<section id="id6">
+<h2>复算而不接硬件<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>项目附有 <a class="reference download internal" download="" href="_downloads/c807fe061992a2856abf7a2c229543ed/check_models.py"><code class="xref download docutils literal notranslate"><span class="pre">数值核验脚本</span></code></a>。它检查理想三相电流之和、Clarke/Park 变换的一致性、极对数换算，以及 R-L 教学模型的步长收敛性。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>scripts/check_models.py
+</pre></div>
+</div>
+<p>预期输出包含 <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">checks</span> <span class="pre">passed</span></code>。该检查只验证教学公式与模型，不验证电机固件的实时性、驱动器保护或实际电机性能。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="05-comparison.html" class="btn btn-neutral float-left" title="5. 无刷电机与工业三相电机怎样对应" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="references.html" class="btn btn-neutral float-right" title="资料、术语与模型说明" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div></div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

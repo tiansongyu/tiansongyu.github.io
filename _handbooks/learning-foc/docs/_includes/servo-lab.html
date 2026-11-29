@@ -1,0 +1,26 @@
+<div id="servo-lab" class="servo-lab" hidden>
+  <div class="lab-controls">
+    <label for="servo-target">输出轴目标角度 <span id="servo-target-value" aria-hidden="true">30°</span></label>
+    <input id="servo-target" type="range" min="10" max="50" step="1" value="30">
+    <label for="servo-load">反向负载力矩 <span id="servo-load-value" aria-hidden="true">1.2 N·m</span></label>
+    <input id="servo-load" type="range" min="0" max="1.8" step="0.1" value="1.2">
+    <button id="servo-reset" type="button">恢复初始值</button>
+  </div>
+  <p class="servo-key"><span class="servo-target-line">目标</span><span class="servo-actual-line">响应</span><span class="servo-load-line">施加负载</span></p>
+  <div class="servo-charts">
+    <figure>
+      <figcaption>输出轴角度（°）</figcaption>
+      <canvas data-signal="position" role="img" aria-label="输出轴角度的目标与响应随时间变化"></canvas>
+    </figure>
+    <figure>
+      <figcaption>电机轴转速（rpm）</figcaption>
+      <canvas data-signal="speed" role="img" aria-label="电机轴转速的目标与响应随时间变化"></canvas>
+    </figure>
+    <figure>
+      <figcaption>转矩电流 i<sub>q</sub>（A）</figcaption>
+      <canvas data-signal="current" role="img" aria-label="电机转矩电流的目标与响应随时间变化"></canvas>
+    </figure>
+  </div>
+  <p id="servo-state" role="status"></p>
+</div>
+<noscript><p>响应图需要 JavaScript。按文中的数值，1.2 N·m 的恒定负载对应约 1.67 A 的保持电流。</p></noscript>
